@@ -1,14 +1,21 @@
+import type { MutableRefObject } from 'react'
 import { motion } from 'framer-motion'
 import Coin3D from './Coin3D'
 import { TG } from './Navbar'
 
 const LINES = ['PLAY.', 'EARN.', 'EXPLORE.']
 
-export default function Hero({ onReady }: { onReady: () => void }) {
+export default function Hero({
+  onReady,
+  scrollProgress
+}: {
+  onReady: () => void
+  scrollProgress: MutableRefObject<number>
+}) {
   return (
     <section className="hero" id="top">
       <div className="hero-coin">
-        <Coin3D onReady={onReady} />
+        <Coin3D onReady={onReady} scrollProgress={scrollProgress} />
       </div>
       <p className="eyebrow">TREX WALLET ®</p>
       <h1 aria-label="Play. Earn. Explore.">
@@ -32,4 +39,4 @@ export default function Hero({ onReady }: { onReady: () => void }) {
       </div>
     </section>
   )
-            }
+              }
