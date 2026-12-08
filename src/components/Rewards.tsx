@@ -2,12 +2,14 @@ import { useState } from 'react'
 
 export default function Rewards() {
   const [trex, setTrex] = useState(2500)
+  const coinSrc = `${import.meta.env.BASE_URL}Coin.png`
+
   return (
     <section className="rewards" id="earn">
-      <span className="fcoin f1" aria-hidden="true">T</span>
-      <span className="fcoin f2" aria-hidden="true">T</span>
-      <span className="fcoin f3" aria-hidden="true">T</span>
-      <span className="fcoin f4" aria-hidden="true">T</span>
+      <img className="fcoin f1" src={coinSrc} alt="" aria-hidden="true" />
+      <img className="fcoin f2" src={coinSrc} alt="" aria-hidden="true" />
+      <img className="fcoin f3" src={coinSrc} alt="" aria-hidden="true" />
+      <img className="fcoin f4" src={coinSrc} alt="" aria-hidden="true" />
       <p className="eyebrow" data-reveal>03 — EARN &amp; EXCHANGE</p>
       <h2 data-split>Play it. Earn it. Cash it.</h2>
       <p className="rate" data-reveal>
