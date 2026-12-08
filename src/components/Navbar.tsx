@@ -1,9 +1,8 @@
 import { motion } from 'framer-motion'
 
-// Replace with your real Telegram links.
 export const TG = {
-  app: 'https://t.me/TrexWallet',
-  community: 'https://t.me/TrexWalletCommunity'
+  app: 'https://t.me/Trexwalletcombot',
+  community: 'https://t.me/TrexwalletCoin'
 }
 
 export default function Navbar() {
@@ -15,7 +14,16 @@ export default function Navbar() {
       transition={{ duration: 0.9, delay: 0.3 }}
     >
       <a href="#top" className="brand" aria-label="Trex Wallet home">
-        <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="" width={36} height={36} />
+        <img
+          src={`${import.meta.env.BASE_URL}Coin.png`}
+          alt=""
+          width={36}
+          height={36}
+          className="brand-coin"
+          onError={(e) => {
+            e.currentTarget.src = `${import.meta.env.BASE_URL}logo.svg`
+          }}
+        />
         <span>TREX WALLET</span>
       </a>
       <nav className="nav-links" aria-label="Primary">
