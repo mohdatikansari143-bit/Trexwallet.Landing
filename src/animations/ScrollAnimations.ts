@@ -23,16 +23,16 @@ export function initScrollAnimations(
     const updateServices = (p: number) => {
       heroProgress.current = p
       if (!servicesEl) return
-      servicesEl.classList.toggle('is-visible', p >= 0.8)
+      servicesEl.classList.toggle('is-visible', p >= 0.78)
     }
 
-    // Pin Hero while scrolling so Coin flips off the table and settles before services appear
+    // Exact 1:1 scroll scrub: jitna scroll karoge utna hi coin flip hoga, phir landing page aayega
     ScrollTrigger.create({
       trigger: '.hero',
       start: 'top top',
-      end: '+=135%',
+      end: '+=115%',
       pin: true,
-      scrub: 0.45,
+      scrub: true,
       onUpdate: (self) => updateServices(self.progress),
       onLeave: () => updateServices(1),
       onEnterBack: (self) => updateServices(self.progress)
@@ -65,4 +65,4 @@ export function initScrollAnimations(
     })
   }, root)
   return () => ctx.revert()
-                           }
+}
