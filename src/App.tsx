@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -8,6 +9,7 @@ import Rewards from './components/Rewards'
 import Social from './components/Social'
 import FinalCTA from './components/FinalCTA'
 import Footer from './components/Footer'
+import WaterEffect from './components/WaterEffect'
 import { initScrollAnimations } from './animations/ScrollAnimations'
 import { initHeadings } from './animations/TextAnimations'
 import { initCursor } from './animations/CursorAnimations'
@@ -16,14 +18,23 @@ export default function App() {
   const [ready, setReady] = useState(false)
   const main = useRef<HTMLElement>(null)
   const cursor = useRef<HTMLDivElement>(null)
+  const heroProgress = useRef(0)
+  const servicesRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const t = window.setTimeout(() => setReady(true), 3500) // fallback if WebGL is slow/unavailable
     if (!main.current || !cursor.current) return () => window.clearTimeout(t)
+    const b = initScrollAnimations(main.current, heroProgress, servicesRef.current)
     const a = initHeadings(main.current)
-    const b = initScrollAnimations(main.current)
     const c = initCursor(cursor.current)
-    return () => { window.clearTimeout(t); a(); b(); c() }
+    const raf = requestAnimationFrame(() => ScrollTrigger.refresh())
+    return () => {
+      window.clearTimeout(t)
+      cancelAnimationFrame(raf)
+      a()
+      b()
+      c()
+    }
   }, [])
 
   return (
@@ -36,15 +47,18 @@ export default function App() {
           </motion.div>
         )}
       </AnimatePresence>
+      <WaterEffect />
       <div className="cursor" ref={cursor} aria-hidden="true" />
       <Navbar />
       <main ref={main}>
-        <Hero onReady={() => setReady(true)} />
-        <About />
-        <Games />
-        <Rewards />
-        <Social />
-        <FinalCTA />
+        <Hero onReady={() => setReady(true)} scrollProgress={heroProgress} />
+        <div className="services-wrap" ref={servicesRef}>
+          <About />
+          <Games />
+          <Rewards />
+          <Social />
+          <FinalCTA />
+        </div>
       </main>
       <Footer />
     </MotionConfig>
