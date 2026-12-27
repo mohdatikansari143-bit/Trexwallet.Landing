@@ -1,81 +1,161 @@
-import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-
-export const TG = {
-  app: 'https://t.me/Trexwalletcombot',
-  community: 'https://t.me/TrexwalletCoin'
+:root{
+  --cream:#ECEEF2;
+  --ink:#111215;
+  --neon:#C7CDD6;
+  --olive:#32363D;
+  --char:#1C1E22;
+  --grad-metal:linear-gradient(135deg,#0D0E11 0%,#2E323A 48%,#B9C0CB 82%,#F2F4F7 100%);
+  --grad-silver:linear-gradient(135deg,#F7F9FC 0%,#C8CED8 48%,#6F7580 100%);
+  --grad-dark:linear-gradient(145deg,#0B0C0F 0%,#23262C 55%,#565C66 100%);
+  --display:'Archivo Black',Impact,'Arial Black',sans-serif;
+  --body:'Space Grotesk',system-ui,sans-serif;
+  --pad:clamp(20px,5vw,72px);
 }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:linear-gradient(180deg,#EEF1F5 0%,#DFE4EC 55%,#D3D9E3 100%);color:var(--ink);font-family:var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.62;background:radial-gradient(circle at 20% 10%,rgba(255,255,255,.72),transparent 42%),radial-gradient(circle at 82% 68%,rgba(120,130,145,.28),transparent 46%),radial-gradient(circle at 50% 45%,rgba(28,32,38,.12),transparent 60%);animation:drift 18s ease-in-out infinite alternate}
+body::after{content:'';position:fixed;inset:-8%;pointer-events:none;z-index:2;background:repeating-radial-gradient(ellipse at 30% 25%,rgba(255,255,255,.16) 0 1px,transparent 2px 48px),radial-gradient(circle at 68% 32%,rgba(210,220,235,.22),transparent 48%);mix-blend-mode:soft-light;animation:underwater 14s ease-in-out infinite alternate}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+section{position:relative;z-index:1;padding:clamp(80px,14vw,200px) var(--pad)}
+h1,h2{font-family:var(--display);font-weight:400;line-height:.9;letter-spacing:-.03em;text-transform:uppercase}
+h2{font-size:clamp(42px,11vw,170px)}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;margin-bottom:24px}
+.lead{font-size:clamp(17px,2vw,24px);max-width:36ch;line-height:1.45}
+.g{background:var(--grad-silver);color:var(--ink);padding:0 .1em;border-radius:.08em;box-shadow:inset 0 1px 0 rgba(255,255,255,.65)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-right:.22em}
+.w>span{display:inline-block}
 
-const MENU = [
-  { label: 'Service', href: '#about', number: '01' },
-  { label: 'Games', href: '#games', number: '02' },
-  { label: 'Social media post', href: '#social', number: '03' },
-]
+.water-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:180}
 
-export default function Navbar() {
-  const [open, setOpen] = useState(false)
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:16px 30px;border-radius:999px;background:var(--grad-dark);color:#F4F6F9;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:14px;will-change:transform;transition:background .3s,color .3s,box-shadow .3s,border-color .3s;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 24px rgba(0,0,0,.16)}
+.btn.neon{background:var(--grad-metal);color:#FFFFFF;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 10px 26px rgba(0,0,0,.18)}
+.btn.line{background:linear-gradient(135deg,rgba(255,255,255,.88) 0%,rgba(202,208,218,.68) 100%);color:var(--ink);border:2px solid var(--ink);box-shadow:0 8px 20px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.9);backdrop-filter:blur(8px)}
+.btn.sm{min-height:42px;padding:10px 20px;font-size:12px}
+.btn:hover{background:var(--grad-silver);color:var(--ink)}
+.btn.line:hover{background:var(--grad-dark);color:#F4F6F9;border-color:var(--ink)}
 
-  const closeMenu = () => setOpen(false)
+.loader{position:fixed;inset:0;z-index:300;background:var(--cream);display:grid;place-content:center;gap:18px;text-align:center}
+.loader span{font-family:var(--display);font-size:clamp(64px,18vw,200px);line-height:1;background:var(--grad-metal);-webkit-background-clip:text;color:transparent}
+.loader i{display:block;height:6px;background:var(--grad-metal);transform-origin:left;animation:load 1.6s ease-in-out infinite}
+.cursor{position:fixed;top:0;left:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--grad-silver);border:2px solid var(--ink);pointer-events:none;z-index:200;display:none;transition:width .3s,height .3s,margin .3s}
+.cursor.on{display:block}
+.cursor.big{width:60px;height:60px;margin:-30px 0 0 -30px;opacity:.65}
 
-  return (
-    <motion.header
-      className="nav"
-      initial={{ y: -60, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, delay: 0.2 }}
-    >
-      <a href="#top" className="brand" aria-label="Trex Wallet home" onClick={closeMenu}>
-        <img
-          src={`${import.meta.env.BASE_URL}Coin.png`}
-          alt=""
-          width={38}
-          height={38}
-          className="brand-coin"
-          onError={(e) => { e.currentTarget.src = `${import.meta.env.BASE_URL}logo.svg` }}
-        />
-        <span>TREX <b>WALLET</b></span>
-      </a>
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:15px;letter-spacing:-.01em}
+.brand-coin{border-radius:50%;object-fit:cover;box-shadow:0 2px 10px rgba(0,0,0,.22)}
+.nav-links{display:none;gap:32px;font-weight:500}
+.nav-links a:hover{text-decoration:underline;text-underline-offset:6px}
 
-      <a className="nav-launch" href={TG.app} target="_blank" rel="noreferrer">
-        LAUNCH APP <span aria-hidden="true">↗</span>
-      </a>
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:84px;padding-bottom:clamp(22px,4vh,42px);overflow:hidden}
+.hero-coin{position:absolute;inset:6% 0 22% 0;z-index:0}
+.hero-foot{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:18px 36px;align-items:flex-end;justify-content:space-between}
+.hero-copy .eyebrow{margin-bottom:8px}
+.hero-copy .lead{font-size:clamp(15px,1.7vw,20px);max-width:42ch}
+.hero-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.scroll{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.25em;font-weight:700}
+.scroll i{width:2px;height:40px;background:var(--ink);transform-origin:top;animation:scrollline 2s ease-in-out infinite}
 
-      <button
-        className={`menu-toggle ${open ? 'is-open' : ''}`}
-        type="button"
-        aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
-        aria-expanded={open}
-        aria-controls="trex-navigation"
-        onClick={() => setOpen(value => !value)}
-      >
-        <span /><span /><span />
-      </button>
+.services-wrap{opacity:0;transform:translateY(36px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.services-wrap.is-visible{opacity:1;transform:translateY(0)}
 
-      <AnimatePresence>
-        {open && (
-          <motion.nav
-            id="trex-navigation"
-            className="nav-menu"
-            aria-label="Main navigation"
-            initial={{ opacity: 0, y: -10, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.98 }}
-            transition={{ duration: 0.2 }}
-          >
-            <span className="nav-menu-label">EXPLORE TREX</span>
-            {MENU.map(item => (
-              <a href={item.href} key={item.href} onClick={closeMenu}>
-                <span className="nav-menu-number">{item.number}</span>
-                <span>{item.label}</span>
-                <span className="nav-menu-arrow" aria-hidden="true">↗</span>
-              </a>
-            ))}
-            <a className="nav-menu-launch" href={TG.app} target="_blank" rel="noreferrer" onClick={closeMenu}>
-              OPEN TREX WALLET <span aria-hidden="true">↗</span>
-            </a>
-          </motion.nav>
-        )}
-      </AnimatePresence>
-    </motion.header>
-  )
-}
+.about-grid{display:grid;gap:40px;margin-top:48px}
+.about-words{display:grid;font-family:var(--display);font-size:clamp(52px,15vw,230px);line-height:.95}
+.about-words .out{color:transparent;-webkit-text-stroke:2px var(--ink)}
+
+.big-num{font-family:var(--display);font-size:clamp(110px,34vw,520px);line-height:.8;background:var(--grad-silver);-webkit-background-clip:text;color:transparent;-webkit-text-stroke:3px var(--ink);margin-bottom:24px}
+.games-body{display:grid;gap:32px;margin-top:56px}
+.cats{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px}
+.cat{font-family:var(--display);font-size:clamp(28px,6vw,72px);color:transparent;-webkit-text-stroke:2px var(--ink);transition:color .25s,transform .25s;line-height:1.05}
+.cat.on,.cat:hover{color:var(--ink);transform:translateX(10px)}
+.preview{min-height:300px}
+.tile{position:relative;overflow:hidden;border-radius:28px;min-height:300px;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;box-shadow:0 20px 50px rgba(0,0,0,.16)}
+.tile strong{font-family:var(--display);font-size:clamp(36px,7vw,84px);line-height:.9;position:relative}
+.tile em{font-style:normal;font-weight:500;position:relative}
+.t0{background:var(--grad-silver);color:var(--ink)}.t1{background:var(--grad-dark);color:#F4F6F9}.t2{background:var(--grad-metal);color:#F4F6F9}
+.orb{position:absolute;border-radius:50%;border:3px solid currentColor;opacity:.45;animation:float 6s ease-in-out infinite}
+.o1{width:120px;height:120px;top:8%;right:10%}.o2{width:60px;height:60px;top:40%;right:38%;animation-delay:-2s}.o3{width:200px;height:200px;top:-8%;left:30%;animation-delay:-4s}
+.marquee{overflow:hidden;margin:80px calc(var(--pad) * -1) 0;border-block:2px solid var(--ink);padding:14px 0}
+.marquee-track{display:flex;gap:32px;width:max-content;font-family:var(--display);font-size:clamp(28px,5vw,60px);white-space:nowrap}
+
+.rewards{background:linear-gradient(160deg,#0A0B0D 0%,#1B1E24 55%,#2B3038 100%);color:#F4F6F9;overflow:hidden}
+.rate{font-family:var(--display);font-size:clamp(34px,9vw,150px);line-height:1;margin:40px 0}
+.rate .g{color:var(--ink)}
+.calc{max-width:620px;display:grid;gap:18px}
+.calc label{font-size:13px;letter-spacing:.15em;text-transform:uppercase;font-weight:700}
+.calc input{width:100%;accent-color:#D0D6E0;height:34px}
+.calc-out{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;font-family:var(--display);font-size:clamp(22px,4vw,44px)}
+.calc-out strong{background:var(--grad-silver);-webkit-background-clip:text;color:transparent}
+.fcoin{position:absolute;z-index:0;width:var(--s);height:var(--s);border-radius:50%;object-fit:cover;animation:float 7s ease-in-out infinite;box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 0 2px rgba(235,240,248,.45)}
+.rewards .eyebrow,.rewards h2,.rewards .rate,.rewards .calc{position:relative;z-index:1}
+.f1{--s:76px;top:8%;right:8%}.f2{--s:126px;top:36%;right:-30px;animation-delay:-2s}.f3{--s:62px;bottom:10%;right:30%;animation-delay:-4s}.f4{--s:94px;bottom:-30px;left:6%;animation-delay:-1s}
+
+.phones{display:flex;gap:20px;justify-content:center;margin-top:56px}
+.phone{width:min(240px,44vw);aspect-ratio:9/19;border-radius:34px;background:linear-gradient(155deg,#1A1C21 0%,#0B0C0E 100%);padding:9px;box-shadow:0 24px 50px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.22)}
+.screen{height:100%;border-radius:26px;background:#EAECEF;overflow:hidden}
+.feed{display:grid;gap:10px;padding:10px;animation:feed 20s linear infinite}
+.card{min-height:184px;border-radius:18px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-weight:700;font-size:12px}
+.c0{background:var(--grad-silver);color:var(--ink)}
+.c1{background:var(--grad-dark);color:#F4F6F9}
+.c2{background:var(--grad-metal);color:#F4F6F9}
+
+.reel-media,.post-photo{position:relative;border-radius:10px;overflow:hidden;background:var(--grad-dark)}
+.demo-img{width:100%;height:108px;object-fit:cover;display:block}
+.post-img{height:88px}
+.play-pill{position:absolute;top:6px;left:6px;background:rgba(12,13,16,.84);color:#F5F7FA;font-size:9px;padding:3px 7px;border-radius:999px;backdrop-filter:blur(6px)}
+.card-meta{display:grid;gap:3px}
+.card-meta strong{font-size:11px;line-height:1.15}
+.card-row{display:flex;justify-content:space-between;align-items:center;opacity:.82;font-size:10px}
+.post-head{display:flex;align-items:center;gap:6px;font-size:10px}
+.avatar-coin{width:18px;height:18px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.post-time{margin-left:auto;opacity:.65}
+.photo-badge{position:absolute;bottom:6px;right:6px;background:rgba(244,246,249,.94);color:#111215;font-size:8px;font-weight:800;padding:2px 6px;border-radius:999px;letter-spacing:.04em}
+.post-cap{font-size:10px;font-weight:500;line-height:1.25}
+
+.cta{text-align:center;padding-block:clamp(110px,20vw,280px)}
+.cta h2{font-size:clamp(46px,12vw,200px)}
+.cta-btns{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center;margin-top:48px}
+.cta-btns .btn{min-width:250px}
+
+.footer{position:relative;z-index:1;padding:40px var(--pad);border-top:2px solid var(--ink);display:grid;gap:20px;font-size:14px}
+.footer-links{display:flex;flex-wrap:wrap;gap:12px 28px;font-weight:700}
+.footer-links a:hover{text-decoration:underline;text-underline-offset:5px}
+/* TREX games section — isolated styles; does not change other sections. */
+.games{padding:clamp(76px,10vw,142px) var(--pad,clamp(20px,5vw,72px));background:#f5f5f3;color:#101010;position:relative;z-index:1}
+.games-topline{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid rgba(16,16,16,.2);padding-bottom:15px}
+.games-topline .eyebrow{margin:0;color:#111;font-size:10px;letter-spacing:.2em}
+.games-topline-note,.games-bottomline{font-size:9px;font-weight:700;letter-spacing:.16em;color:#666}
+.games-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin:42px 0 30px}
+.games-kicker{font-size:10px;font-weight:700;letter-spacing:.2em;color:#777;margin:0 0 16px}
+.games-heading h2{font-family:var(--display,Impact,sans-serif);font-size:clamp(48px,8vw,112px);line-height:.88;letter-spacing:-.055em;margin:0;text-transform:uppercase;color:#101010}
+.games-heading h2 span{color:transparent;-webkit-text-stroke:1.5px #111}
+.games-intro{max-width:310px;color:#666;font-size:13px;line-height:1.75;margin:0 0 4px}
+.games-filters{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 22px}
+.games-filter{border:1px solid #bdbdbb;border-radius:999px;padding:9px 14px;color:#333;font-size:9px;font-weight:700;letter-spacing:.12em;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.games-filter:hover{transform:translateY(-2px);border-color:#111}
+.games-filter.is-active{background:#111;color:#fff;border-color:#111}
+.games-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 14px}
+.games-card{display:block;min-width:0;color:#111;text-decoration:none}
+.games-poster{position:relative;aspect-ratio:3/4.15;overflow:hidden;background:#d8d8d5;border-radius:3px;isolation:isolate}
+.games-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .35s}
+.games-card:hover .games-poster img{transform:scale(1.055);filter:contrast(1.04)}
+.games-poster-fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;background:linear-gradient(145deg,#d9d9d6,#a9aaa7 55%,#222 56%,#111);color:#fff;font-family:var(--display,Impact,sans-serif);font-size:clamp(24px,3vw,42px);line-height:.92;text-transform:uppercase;z-index:0}
+.games-poster-fallback small{font:700 9px var(--body,Arial,sans-serif);letter-spacing:.18em;margin-top:12px}
+.games-poster-tag{position:absolute;z-index:2;left:10px;top:10px;padding:6px 8px;background:rgba(255,255,255,.92);color:#111;font-size:8px;font-weight:800;letter-spacing:.13em}
+.games-poster-open{position:absolute;z-index:2;right:10px;bottom:10px;width:31px;height:31px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#111;font-size:17px;transition:transform .2s,background .2s,color .2s}
+.games-card:hover .games-poster-open{transform:rotate(45deg);background:#111;color:#fff}
+.games-card-info{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 1px 0}
+.games-card-info h3{font-family:var(--body,'Arial',sans-serif);font-size:14px;font-weight:700;letter-spacing:-.025em;margin:0 0 5px}
+.games-card-info p{font-size:8px;font-weight:700;letter-spacing:.13em;color:#777;margin:0}
+.games-card-arrow{font-size:17px;color:#777;transition:transform .2s,color .2s}
+.games-card:hover .games-card-arrow{transform:translate(3px,-3px);color:#111}
+.games-bottomline{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid rgba(16,16,16,.2);padding-top:18px;margin-top:36px}
+.games-bottomline a{color:#111;text-decoration:none}
+.games-bottomline a span{font-size:16px;margin-left:6px}
+@media(max-width:900px){.games-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.games-heading{align-items:flex-start}}
+@media(max-width:620px){.games{padding:76px 19px}.games-topline-note{font-size:7px}.games-heading{display:block;margin:34px 0 24px}.games-heading h2{font-size:clamp(48px,13vw,76px)}.games-intro{font-size:12px;margin-top:18px}.games-filters{gap:6px;margin-top:25px}.games-filter{padding:8px 10px;font-size:8px}.games-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}.games-poster{aspect-ratio:3/4.2}.games-card-info h3{font-size:12px}.games-card-info p{font-size:7px}.games-bottomline{font-size:7px;letter-spacing:.1em}}
+@media(prefers-reduced-motion:reduce){.games-poster img,.games-filter,.games-poster-open,.games-card-arrow{transition:none}}
