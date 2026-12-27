@@ -1,10 +1,11 @@
 @media (min-width: 768px) {
   .nav-links { display: flex; }
   .hide-sm { display: inline-flex; }
+  .cat-tabs { flex-wrap: wrap; overflow-x: visible; }
   .about-grid { grid-template-columns: 1.15fr 1fr; align-items: center; }
   .platforms-head { grid-template-columns: 1.2fr 1fr; }
 }
 
 @media (min-width: 1100px) {
-  .hero-coin { height: clamp(300px, 44vh, 410px); }
+  .hero-coin { height: clamp(300px, 42vh, 400px); }
 }
