@@ -5,9 +5,7 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
 import Games from './components/Games'
-import Rewards from './components/Rewards'
-import Social from './components/Social'
-import FinalCTA from './components/FinalCTA'
+import FinalCTA, { PlatformsSection, ShareModal } from './components/FinalCTA'
 import Footer from './components/Footer'
 import WaterEffect from './components/WaterEffect'
 import { initScrollAnimations } from './animations/ScrollAnimations'
@@ -16,18 +14,20 @@ import { initCursor } from './animations/CursorAnimations'
 
 export default function App() {
   const [ready, setReady] = useState(false)
+  const [shareOpen, setShareOpen] = useState(false)
   const main = useRef<HTMLElement>(null)
   const cursor = useRef<HTMLDivElement>(null)
   const heroProgress = useRef(0)
-  const servicesRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const t = window.setTimeout(() => setReady(true), 3500) // fallback if WebGL is slow/unavailable
+    const t = window.setTimeout(() => setReady(true), 2800)
     if (!main.current || !cursor.current) return () => window.clearTimeout(t)
-    const b = initScrollAnimations(main.current, heroProgress, servicesRef.current)
+
+    const b = initScrollAnimations(main.current, heroProgress)
     const a = initHeadings(main.current)
     const c = initCursor(cursor.current)
     const raf = requestAnimationFrame(() => ScrollTrigger.refresh())
+
     return () => {
       window.clearTimeout(t)
       cancelAnimationFrame(raf)
@@ -41,26 +41,31 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <AnimatePresence>
         {!ready && (
-          <motion.div className="loader" key="loader" exit={{ opacity: 0 }} transition={{ duration: 0.6 }}>
+          <motion.div className="loader" key="loader" exit={{ opacity: 0 }} transition={{ duration: 0.55 }}>
             <span>TREX</span>
             <i />
           </motion.div>
         )}
       </AnimatePresence>
+
       <WaterEffect />
       <div className="cursor" ref={cursor} aria-hidden="true" />
-      <Navbar />
+      <Navbar onOpenShare={() => setShareOpen(true)} />
+
       <main ref={main}>
-        <Hero onReady={() => setReady(true)} scrollProgress={heroProgress} />
-        <div className="services-wrap" ref={servicesRef}>
-          <About />
-          <Games />
-          <Rewards />
-          <Social />
-          <FinalCTA />
-        </div>
+        <Hero
+          onReady={() => setReady(true)}
+          scrollProgress={heroProgress}
+          onOpenShare={() => setShareOpen(true)}
+        />
+        <About />
+        <Games />
+        <PlatformsSection onOpenShare={() => setShareOpen(true)} />
+        <FinalCTA onOpenShare={() => setShareOpen(true)} />
       </main>
-      <Footer />
+
+      <Footer onOpenShare={() => setShareOpen(true)} />
+      <ShareModal open={shareOpen} onClose={() => setShareOpen(false)} />
     </MotionConfig>
   )
 }
