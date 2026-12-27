@@ -20,8 +20,8 @@ export default function Navbar({ onOpenShare }: { onOpenShare: () => void }) {
           <img
             src={`${import.meta.env.BASE_URL}Coin.png`}
             alt=""
-            width={38}
-            height={38}
+            width={36}
+            height={36}
             className="brand-coin"
             onError={(e) => {
               e.currentTarget.src = `${import.meta.env.BASE_URL}logo.svg`
@@ -54,7 +54,6 @@ export default function Navbar({ onOpenShare }: { onOpenShare: () => void }) {
             <span>Launch</span>
           </a>
 
-          {/* 3-line top menu */}
           <button
             type="button"
             className={`menu-lines ${menuOpen ? 'open' : ''}`}
