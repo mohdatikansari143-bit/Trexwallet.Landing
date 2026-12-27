@@ -1,0 +1,5 @@
+Add your actual production reel videos in this folder using these exact filenames:
+- trex-reel-01.mp4
+- trex-reel-02.mp4
+- trex-reel-03.mp4
+The Social section is wired to these local MP4 files. No sample/demo video is included.
