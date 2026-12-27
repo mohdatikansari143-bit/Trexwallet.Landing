@@ -1,7 +1,16 @@
 import type { MutableRefObject } from 'react'
 import { motion } from 'framer-motion'
 import Coin3D from './Coin3D'
-import { AndroidLogo, AppleLogo, TG, TelegramLogo, TonLogo, WebGlobeLogo } from './FinalCTA'
+import {
+  AndroidLogo,
+  AppleLogo,
+  PlayStationLogo,
+  SteamLogo,
+  TG,
+  TelegramLogo,
+  TonLogo,
+  XboxLogo
+} from './FinalCTA'
 
 export default function Hero({
   onReady,
@@ -21,9 +30,9 @@ export default function Hero({
 
       <motion.div
         className="hero-content"
-        initial={{ y: 28, opacity: 0 }}
+        initial={{ y: 24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.85, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
       >
         <p className="eyebrow">TREX WALLET ® — OBSIDIAN GAMING HUB</p>
 
@@ -49,14 +58,16 @@ export default function Hero({
           </button>
         </div>
 
-        <div className="hero-platforms" aria-label="Supported official platforms">
-          <span>OFFICIAL ON</span>
+        <div className="hero-platforms" aria-label="Official platforms and engines">
+          <span>SUPPORTED ON</span>
           <div className="platform-pills">
-            <span title="Telegram Mini App"><TelegramLogo size={16} /> Telegram</span>
-            <span title="TON Network"><TonLogo size={16} /> TON</span>
-            <span title="iOS via Telegram"><AppleLogo size={16} /> iOS</span>
-            <span title="Android via Telegram"><AndroidLogo size={16} /> Android</span>
-            <span title="Web Browser"><WebGlobeLogo size={16} /> Web</span>
+            <span><TelegramLogo size={15} /> Telegram</span>
+            <span><SteamLogo size={15} /> Steam</span>
+            <span><PlayStationLogo size={15} /> PlayStation</span>
+            <span><XboxLogo size={15} /> Xbox</span>
+            <span><TonLogo size={15} /> TON</span>
+            <span><AppleLogo size={15} /> iOS</span>
+            <span><AndroidLogo size={15} /> Android</span>
           </div>
         </div>
       </motion.div>
