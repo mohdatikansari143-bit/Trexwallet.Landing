@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import type { MutableRefObject } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { prefersReduced } from '../animations/ScrollAnimations'
 
 type Pointer = MutableRefObject<{ x: number; y: number }>
@@ -112,6 +113,25 @@ function makeCoinTexture(): THREE.CanvasTexture {
   return tex
 }
 
+function StudioEnvironment() {
+  const { gl, scene } = useThree()
+
+  useEffect(() => {
+    const pmrem = new THREE.PMREMGenerator(gl)
+    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
+    scene.environment = envTex
+    scene.environmentIntensity = 0.85
+
+    return () => {
+      scene.environment = null
+      envTex.dispose()
+      pmrem.dispose()
+    }
+  }, [gl, scene])
+
+  return null
+}
+
 function CameraRig() {
   const camera = useThree((s) => s.camera)
   useEffect(() => {
@@ -125,11 +145,11 @@ function MetallicDust() {
   const reduce = useMemo(prefersReduced, [])
 
   const positions = useMemo(() => {
-    const arr = new Float32Array(120 * 3)
-    for (let i = 0; i < 120; i++) {
-      const r = 2.0 + Math.random() * 1.9
+    const arr = new Float32Array(140 * 3)
+    for (let i = 0; i < 140; i++) {
+      const r = 2.1 + Math.random() * 2.1
       const theta = Math.random() * Math.PI * 2
-      const phi = (Math.random() - 0.5) * Math.PI * 0.7
+      const phi = (Math.random() - 0.5) * Math.PI * 0.75
       arr[i * 3] = Math.cos(theta) * Math.cos(phi) * r
       arr[i * 3 + 1] = Math.sin(phi) * r * 0.65
       arr[i * 3 + 2] = Math.sin(theta) * Math.cos(phi) * r
@@ -139,16 +159,48 @@ function MetallicDust() {
 
   useFrame((_, dt) => {
     if (reduce || !pointsRef.current) return
-    pointsRef.current.rotation.y += dt * 0.14
+    pointsRef.current.rotation.y += dt * 0.12
   })
 
   return (
     <points ref={pointsRef}>
       <bufferGeometry>
-        <bufferAttribute attach="attributes-position" count={120} array={positions} itemSize={3} />
+        <bufferAttribute attach="attributes-position" count={140} array={positions} itemSize={3} />
       </bufferGeometry>
-      <pointsMaterial size={0.032} color="#dce3ee" transparent opacity={0.55} sizeAttenuation />
+      <pointsMaterial size={0.03} color="#ffffff" transparent opacity={0.48} sizeAttenuation />
     </points>
+  )
+}
+
+function OrbitalRings({ pointer }: { pointer: Pointer }) {
+  const ring1 = useRef<THREE.Mesh>(null)
+  const ring2 = useRef<THREE.Mesh>(null)
+  const reduce = useMemo(prefersReduced, [])
+
+  useFrame((state, dt) => {
+    if (reduce) return
+    const t = state.clock.elapsedTime
+    if (ring1.current) {
+      ring1.current.rotation.z += dt * 0.25
+      ring1.current.rotation.x = THREE.MathUtils.damp(ring1.current.rotation.x, 1.18 + pointer.current.y * 0.18, 4, dt)
+    }
+    if (ring2.current) {
+      ring2.current.rotation.z -= dt * 0.18
+      ring2.current.rotation.y = THREE.MathUtils.damp(ring2.current.rotation.y, Math.sin(t * 0.4) * 0.2 + pointer.current.x * 0.2, 4, dt)
+    }
+  })
+
+  return (
+    <>
+      <mesh ref={ring1} rotation={[1.18, 0.35, 0]}>
+        <torusGeometry args={[2.08, 0.012, 16, 120]} />
+        <meshStandardMaterial color="#e6ecf5" metalness={0.95} roughness={0.15} transparent opacity={0.55} />
+      </mesh>
+      <mesh ref={ring2} rotation={[-0.95, -0.45, 0]}>
+        <torusGeometry args={[2.34, 0.008, 16, 120]} />
+        <meshStandardMaterial color="#949dad" metalness={0.9} roughness={0.25} transparent opacity={0.32} />
+      </mesh>
+    </>
   )
 }
 
@@ -173,42 +225,43 @@ function SingleHeroCoin({
     const t = state.clock.elapsedTime
 
     if (!reduce) {
-      g.position.y = Math.sin(t * 1.6) * 0.08 + p * 0.25
+      g.position.y = Math.sin(t * 1.5) * 0.07 + p * 0.2
     }
 
-    const targetRotY = (reduce ? 0 : t * 0.55) + pointer.current.x * 0.45 + p * Math.PI * 2.5
-    const targetRotX = 0.14 + pointer.current.y * 0.26 + p * 0.45
+    const targetRotY = (reduce ? 0 : t * 0.5) + pointer.current.x * 0.5 + p * Math.PI * 2.2
+    const targetRotX = 0.12 + pointer.current.y * 0.28 + p * 0.35
 
     g.rotation.y = THREE.MathUtils.damp(g.rotation.y, targetRotY, 5, dt)
     g.rotation.x = THREE.MathUtils.damp(g.rotation.x, targetRotX, 5, dt)
     g.rotation.z = THREE.MathUtils.damp(g.rotation.z, -pointer.current.x * 0.08, 5, dt)
   })
 
-  const sceneScale = Math.min(1.08, Math.max(0.68, width / 5.1))
+  const sceneScale = Math.min(1.04, Math.max(0.66, width / 5.2))
 
   return (
     <group scale={sceneScale}>
       <MetallicDust />
+      <OrbitalRings pointer={pointer} />
       <group ref={groupRef}>
         <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[COIN_RADIUS, COIN_RADIUS, COIN_THICKNESS, 80, 1, true]} />
-          <meshStandardMaterial color="#cfd6e2" metalness={0.96} roughness={0.16} />
+          <cylinderGeometry args={[COIN_RADIUS, COIN_RADIUS, COIN_THICKNESS, 96, 1, true]} />
+          <meshStandardMaterial color="#d8dfe9" metalness={0.96} roughness={0.14} />
         </mesh>
         <mesh position={[0, 0, COIN_THICKNESS / 2]}>
-          <torusGeometry args={[COIN_RADIUS - 0.025, 0.042, 16, 80]} />
-          <meshStandardMaterial color="#f2f5fa" metalness={0.98} roughness={0.12} />
+          <torusGeometry args={[COIN_RADIUS - 0.025, 0.042, 20, 96]} />
+          <meshStandardMaterial color="#ffffff" metalness={0.98} roughness={0.1} />
         </mesh>
         <mesh position={[0, 0, -COIN_THICKNESS / 2]}>
-          <torusGeometry args={[COIN_RADIUS - 0.025, 0.042, 16, 80]} />
-          <meshStandardMaterial color="#f2f5fa" metalness={0.98} roughness={0.12} />
+          <torusGeometry args={[COIN_RADIUS - 0.025, 0.042, 20, 96]} />
+          <meshStandardMaterial color="#ffffff" metalness={0.98} roughness={0.1} />
         </mesh>
         <mesh position={[0, 0, COIN_THICKNESS / 2 + 0.002]}>
-          <circleGeometry args={[COIN_RADIUS, 80]} />
-          <meshStandardMaterial map={tex} metalness={0.62} roughness={0.22} />
+          <circleGeometry args={[COIN_RADIUS, 96]} />
+          <meshStandardMaterial map={tex} metalness={0.55} roughness={0.22} />
         </mesh>
         <mesh position={[0, 0, -(COIN_THICKNESS / 2 + 0.002)]} rotation={[0, Math.PI, 0]}>
-          <circleGeometry args={[COIN_RADIUS, 80]} />
-          <meshStandardMaterial map={tex} metalness={0.62} roughness={0.22} />
+          <circleGeometry args={[COIN_RADIUS, 96]} />
+          <meshStandardMaterial map={tex} metalness={0.55} roughness={0.22} />
         </mesh>
       </group>
     </group>
@@ -237,16 +290,16 @@ export default function Coin3D({
   return (
     <Canvas
       dpr={[1, 2]}
-      camera={{ position: [0, 0.1, 5.4], fov: 40 }}
-      gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+      camera={{ position: [0, 0.08, 5.5], fov: 40 }}
+      gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping }}
       onCreated={() => onReady?.()}
-      aria-label="Single interactive 3D Trex metallic coin"
+      aria-label="Interactive 3D Trex metallic coin"
     >
+      <StudioEnvironment />
       <CameraRig />
-      <ambientLight intensity={1.35} />
-      <directionalLight position={[4, 6, 6]} intensity={2.8} color="#ffffff" />
-      <directionalLight position={[-5, -3, 4]} intensity={1.6} color="#b8c4d8" />
-      <pointLight position={[0, 2.5, 4.5]} intensity={28} color="#f5f8fc" />
+      <ambientLight intensity={0.75} />
+      <directionalLight position={[5, 6, 6]} intensity={2.4} color="#ffffff" />
+      <directionalLight position={[-5, -4, 3]} intensity={1.1} color="#9bb0ce" />
       <SingleHeroCoin pointer={pointer} scrollProgress={scrollProgress ?? fallbackScroll} />
     </Canvas>
   )
