@@ -12,7 +12,7 @@ export default function Footer({ onOpenShare }: { onOpenShare: () => void }) {
             height={34}
             className="brand-coin"
             onError={(e) => {
-              e.currentTarget.src = `${import.meta.env.BASE_URL}logo.svg`
+              e.currentTarget.style.display = 'none'
             }}
           />
           <span>TREX WALLET</span>
@@ -29,6 +29,8 @@ export default function Footer({ onOpenShare }: { onOpenShare: () => void }) {
 
       <div className="footer-links">
         <a href="#about">About</a>
+        <a href="#trending">Trending</a>
+        <a href="#categories">Categories</a>
         <a href="#games">Games</a>
         <a href="#platforms">Platforms</a>
         <button type="button" className="footer-btn-link" onClick={onOpenShare}>Share Website</button>
