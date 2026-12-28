@@ -36,7 +36,7 @@ export default function Hero({
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
       >
-        <p className="hero-pill">TREX WALLET • 3D TELEGRAM ARCADE HUB</p>
+        <p className="hero-pill">TREX WALLET • DARK 3D TELEGRAM ARCADE</p>
 
         <h1 className="hero-3lines">
           <span>PLAY 500+ GAMES.</span>
@@ -45,8 +45,27 @@ export default function Hero({
         </h1>
 
         <p className="lead hero-sub">
-          Zero downloads. Instant 60FPS WebGL arcade, competitive leaderboards, and seamless rewards directly inside Telegram.
+          Zero downloads. Instant 60FPS WebGL &amp; HTML5 arcade across 12 genres, vertical game decks, and global leaderboards directly inside Telegram.
         </p>
+
+        <div className="hero-stats" aria-label="Arcade highlights">
+          <div className="hero-stat">
+            <strong>500+</strong>
+            <span>Instant Games</span>
+          </div>
+          <div className="hero-stat">
+            <strong>12</strong>
+            <span>Core Genres</span>
+          </div>
+          <div className="hero-stat">
+            <strong>60FPS</strong>
+            <span>WebGL Engine</span>
+          </div>
+          <div className="hero-stat">
+            <strong>0 MB</strong>
+            <span>App Installs</span>
+          </div>
+        </div>
 
         <div className="hero-actions">
           <a className="btn-primary" data-magnetic href={TG.app} target="_blank" rel="noreferrer">
