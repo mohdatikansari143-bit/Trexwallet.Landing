@@ -23,6 +23,8 @@ export default function Hero({
 }) {
   return (
     <section className="hero" id="top">
+      <div className="hero-grid-bg" aria-hidden="true" />
+
       <div className="hero-coin">
         <div className="coin-halo" aria-hidden="true" />
         <Coin3D onReady={onReady} scrollProgress={scrollProgress} />
@@ -32,42 +34,48 @@ export default function Hero({
         className="hero-content"
         initial={{ y: 24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.85, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
       >
-        <p className="eyebrow">TREX WALLET ® — OBSIDIAN GAMING HUB</p>
+        <p className="hero-pill">TREX WALLET • 3D TELEGRAM ARCADE HUB</p>
 
         <h1 className="hero-3lines">
           <span>PLAY 500+ GAMES.</span>
-          <span className="silver-line">COMPETE LIVE.</span>
-          <span>ONE TREX WALLET.</span>
+          <span className="silver-line">EARN TREX COINS.</span>
+          <span>ALL IN ONE HUB.</span>
         </h1>
 
         <p className="lead hero-sub">
-          Zero downloads. Instant WebGL &amp; arcade action across every category right inside Telegram.
+          Zero downloads. Instant 60FPS WebGL arcade, competitive leaderboards, and seamless rewards directly inside Telegram.
         </p>
 
         <div className="hero-actions">
-          <a className="btn-coin" data-magnetic href={TG.app} target="_blank" rel="noreferrer">
+          <a className="btn-primary" data-magnetic href={TG.app} target="_blank" rel="noreferrer">
             <span>Launch Trex Wallet ↗</span>
           </a>
-          <a className="btn-coin btn-coin--silver" data-magnetic href="#games">
+          <a className="btn-secondary" data-magnetic href="#games">
             <span>Explore Games</span>
           </a>
-          <button type="button" className="btn-coin-icon" data-magnetic onClick={onOpenShare} aria-label="Share Trex Wallet website">
+          <button
+            type="button"
+            className="btn-icon"
+            data-magnetic
+            onClick={onOpenShare}
+            aria-label="Share Trex Wallet website"
+          >
             <span>↗</span>
           </button>
         </div>
 
         <div className="hero-platforms" aria-label="Official platforms and engines">
-          <span>SUPPORTED ON</span>
+          <span>SUPPORTED ECOSYSTEM</span>
           <div className="platform-pills">
-            <span><TelegramLogo size={15} /> Telegram</span>
-            <span><SteamLogo size={15} /> Steam</span>
-            <span><PlayStationLogo size={15} /> PlayStation</span>
-            <span><XboxLogo size={15} /> Xbox</span>
-            <span><TonLogo size={15} /> TON</span>
-            <span><AppleLogo size={15} /> iOS</span>
-            <span><AndroidLogo size={15} /> Android</span>
+            <span><TelegramLogo size={14} /> Telegram</span>
+            <span><SteamLogo size={14} /> Steam</span>
+            <span><PlayStationLogo size={14} /> PlayStation</span>
+            <span><XboxLogo size={14} /> Xbox</span>
+            <span><TonLogo size={14} /> TON</span>
+            <span><AppleLogo size={14} /> iOS</span>
+            <span><AndroidLogo size={14} /> Android</span>
           </div>
         </div>
       </motion.div>
