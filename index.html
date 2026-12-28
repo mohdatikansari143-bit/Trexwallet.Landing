@@ -1,137 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Trex Wallet – Play, Earn, Share</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,sans-serif;background:radial-gradient(circle at top,#173326,#0d1117 55%);color:#fff;text-align:center;overflow-x:hidden}
-section{max-width:900px;margin:auto;padding:40px 16px}
-h1{font-size:clamp(2rem,9vw,3.5rem)}
-h2{margin-bottom:18px}
-h3{margin:22px 0 12px;color:#4ade80;text-align:left}
-p{color:#d1d5db;line-height:1.8}
-.stage{perspective:900px;height:240px;display:grid;place-items:center}
-.coin{position:relative;width:180px;height:180px;transform-style:preserve-3d;animation:spin 5s ease-in-out infinite alternate}
-.coin img{position:absolute;width:100%;height:100%;object-fit:contain}
-@keyframes spin{from{transform:rotateY(-40deg) translateY(8px)}to{transform:rotateY(40deg) translateY(-8px)}}
-.btn{display:inline-block;margin:22px 6px 0;padding:14px 26px;background:#4ade80;color:#000;font-weight:800;border:3px solid #000;border-radius:14px;box-shadow:5px 5px 0 #000;text-decoration:none;cursor:pointer;font-size:1rem}
-.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 #000}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;perspective:900px}
-.card{background:#161d27;border:1px solid #2b3645;border-radius:18px;padding:16px;transition:transform .15s;box-shadow:0 12px 24px #0008}
-.card .logo{height:90px;display:grid;place-items:center;font-weight:800;margin-bottom:8px}
-.card img{max-width:100%;max-height:90px}
-.card small{color:#9ca3af}
-.share{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.share a{background:var(--c);color:#fff;border:3px solid #000;border-radius:14px;box-shadow:4px 4px 0 #000;padding:12px 2px;text-decoration:none;font-size:.7rem;cursor:pointer}
-.share i{display:block;font-size:1.6rem;margin-bottom:6px}
-footer{padding:24px 16px;font-size:.75rem;color:#9ca3af}
-</style>
-</head>
-<body>
-
-<section>
-  <div class="stage"><div class="coin" id="coin"></div></div>
-  <h1>Trex Wallet</h1>
-  <p>Play your favourite games.<br>Collect TREX coins.<br>Share with your friends.</p>
-  <a class="btn" id="open" href="https://t.me/YOUR_BOT">Open App</a>
-  <a class="btn" href="#share">Share</a>
-</section>
-
-<section id="games"><h2>Games</h2></section>
-
-<section id="share">
-  <h2>Share Trex Wallet</h2>
-  <div class="share" id="list"></div>
-</section>
-
-<footer>Game names and logos are trademarks of their respective owners. Trex Wallet is not affiliated with or endorsed by them.</footer>
-
-<script>
-function img(src, alt){
-  const i = new Image();
-  i.alt = alt;
-  i.onerror = () => {
-    if (!i.dataset.retry) { i.dataset.retry = 1; i.src = 'public/' + src; }
-    else i.replaceWith(alt);
-  };
-  i.src = src;
-  return i;
-}
-
-const coin = document.getElementById('coin');
-for (let z = -8; z <= 8; z += 2) {
-  const c = img('Coin.png', z === 8 ? 'TREX' : '');
-  c.style.transform = `translateZ(${z}px)`;
-  if (z < 8) c.style.filter = 'brightness(.55)';
-  coin.appendChild(c);
-}
-
-const games = {
-  'Endless Runner': [['Subway Surfers','subway'], ['Temple Run','temple']],
-  'Adventure': [['Minecraft','minecraft'], ['Hollow Knight','hollow']],
-  'Survival': [['Squid Game','squid']]
-};
-for (const [cat, items] of Object.entries(games)) {
-  const h = document.createElement('h3');
-  h.textContent = cat;
-  const g = document.createElement('div');
-  g.className = 'grid';
-  items.forEach(([name, file]) => {
-    const card = document.createElement('div');
-    card.className = 'card';
-    card.innerHTML = `<div class="logo"></div><b>${name}</b><br><small>${cat}</small>`;
-    card.firstChild.appendChild(img(`games/${file}.png`, name));
-    card.onpointermove = e => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5;
-      const y = (e.clientY - r.top) / r.height - .5;
-      card.style.transform = `rotateY(${x*20}deg) rotateX(${-y*20}deg)`;
-    };
-    card.onpointerleave = () => card.style.transform = '';
-    g.appendChild(card);
-  });
-  document.getElementById('games').append(h, g);
-}
-
-const url = location.href.split('#')[0];
-const u = encodeURIComponent(url);
-const t = encodeURIComponent('Join me on Trex Wallet!');
-const platforms = [
-  ['WhatsApp','fa-brands fa-whatsapp','#25D366',`https://wa.me/?text=${t}%20${u}`],
-  ['Telegram','fa-brands fa-telegram','#229ED9',`https://t.me/share/url?url=${u}&text=${t}`],
-  ['X','fa-brands fa-x-twitter','#111',`https://twitter.com/intent/tweet?url=${u}&text=${t}`],
-  ['Facebook','fa-brands fa-facebook','#1877F2',`https://www.facebook.com/sharer/sharer.php?u=${u}`],
-  ['LinkedIn','fa-brands fa-linkedin','#0A66C2',`https://www.linkedin.com/sharing/share-offsite/?url=${u}`],
-  ['Reddit','fa-brands fa-reddit','#FF4500',`https://www.reddit.com/submit?url=${u}&title=${t}`],
-  ['Pinterest','fa-brands fa-pinterest','#E60023',`https://pinterest.com/pin/create/button/?url=${u}&description=${t}`],
-  ['Threads','fa-brands fa-threads','#222',`https://www.threads.net/intent/post?text=${t}%20${u}`],
-  ['Snapchat','fa-brands fa-snapchat','#b59f00',`https://www.snapchat.com/scan?attachmentUrl=${u}`],
-  ['LINE','fa-brands fa-line','#06C755',`https://social-plugins.line.me/lineit/share?url=${u}`],
-  ['VK','fa-brands fa-vk','#0077FF',`https://vk.com/share.php?url=${u}`],
-  ['Tumblr','fa-brands fa-tumblr','#36465D',`https://www.tumblr.com/widgets/share/tool?canonicalUrl=${u}`],
-  ['Email','fa-solid fa-envelope','#6b7280',`mailto:?subject=${t}&body=${u}`],
-  ['SMS','fa-solid fa-comment-sms','#8b5cf6',`sms:?body=${t}%20${u}`],
-  ['Copy','fa-solid fa-link','#0f766e'],
-  ['More','fa-solid fa-share-nodes','#db2777']
-];
-platforms.forEach(([name, icon, color, link]) => {
-  const a = document.createElement('a');
-  a.style.setProperty('--c', color);
-  a.innerHTML = `<i class="${icon}"></i><span>${name}</span>`;
-  if (link) { a.href = link; a.target = '_blank'; a.rel = 'noopener'; }
-  else a.onclick = async () => {
-    if (name === 'More' && navigator.share) {
-      navigator.share({title:'Trex Wallet', url}).catch(() => {});
-    } else {
-      try { await navigator.clipboard.writeText(url); a.lastChild.textContent = 'Copied!'; }
-      catch { a.lastChild.textContent = 'Copy failed'; }
-    }
-  };
-  document.getElementById('list').appendChild(a);
-});
-</script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trex Wallet — Play. Compete. One 3D Gaming Hub.</title>
+    <meta
+      name="description"
+      content="Trex Wallet is an instant dark-mode 3D WebGL & Telegram gaming hub. Launch 500+ games in one tap."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
