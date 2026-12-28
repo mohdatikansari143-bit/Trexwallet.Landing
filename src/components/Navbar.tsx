@@ -32,6 +32,8 @@ export default function Navbar({ onOpenShare }: { onOpenShare: () => void }) {
 
         <nav className="nav-links" aria-label="Primary">
           <a href="#about">About</a>
+          <a href="#trending">Trending</a>
+          <a href="#categories">Categories</a>
           <a href="#games">Games</a>
           <a href="#platforms">Platforms</a>
           <button type="button" className="nav-share-link" onClick={onOpenShare}>
@@ -88,8 +90,10 @@ export default function Navbar({ onOpenShare }: { onOpenShare: () => void }) {
               <div className="drawer-links">
                 <a href="#top" onClick={closeMenu}>00 — Home</a>
                 <a href="#about" onClick={closeMenu}>01 — Ecosystem</a>
-                <a href="#games" onClick={closeMenu}>02 — Games Catalog</a>
-                <a href="#platforms" onClick={closeMenu}>03 — Platforms</a>
+                <a href="#trending" onClick={closeMenu}>02 — Trending Posters</a>
+                <a href="#categories" onClick={closeMenu}>03 — Categories</a>
+                <a href="#games" onClick={closeMenu}>04 — Games Explorer</a>
+                <a href="#platforms" onClick={closeMenu}>05 — Platforms</a>
               </div>
               <div className="drawer-actions">
                 <button
