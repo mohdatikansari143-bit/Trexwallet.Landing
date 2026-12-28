@@ -1,11 +1,20 @@
+@media (min-width: 640px) {
+  .hero-stats { grid-template-columns: repeat(4, 1fr); }
+  .poster-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 @media (min-width: 768px) {
   .nav-links { display: flex; }
   .hide-sm { display: inline-flex; }
   .cat-tabs { flex-wrap: wrap; overflow-x: visible; }
   .about-grid { grid-template-columns: 1.15fr 1fr; align-items: center; }
   .platforms-head { grid-template-columns: 1.2fr 1fr; }
+  .hub-dual-grid { grid-template-columns: 1fr 1fr; align-items: start; }
 }
 
-@media (min-width: 1100px) {
-  .hero-coin { height: clamp(300px, 42vh, 400px); }
+@media (min-width: 1060px) {
+  .hero-coin { height: clamp(290px, 40vh, 380px); }
+  .explorer-layout { grid-template-columns: 340px minmax(0, 1fr); }
+  .deck-panel { position: sticky; top: 84px; }
+  .poster-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 }
