@@ -14,17 +14,17 @@ export default function Navbar({ onOpenShare }: { onOpenShare: () => void }) {
         className="nav"
         initial={{ y: -60, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.85, delay: 0.2 }}
+        transition={{ duration: 0.75, delay: 0.15 }}
       >
         <a href="#top" className="brand" aria-label="Trex Wallet home">
           <img
             src={`${import.meta.env.BASE_URL}Coin.png`}
             alt=""
-            width={36}
-            height={36}
+            width={34}
+            height={34}
             className="brand-coin"
             onError={(e) => {
-              e.currentTarget.src = `${import.meta.env.BASE_URL}logo.svg`
+              e.currentTarget.style.display = 'none'
             }}
           />
           <span>TREX WALLET</span>
@@ -42,7 +42,7 @@ export default function Navbar({ onOpenShare }: { onOpenShare: () => void }) {
         <div className="nav-right">
           <button
             type="button"
-            className="btn-coin sm hide-sm"
+            className="btn-secondary sm hide-sm"
             data-magnetic
             onClick={onOpenShare}
             aria-label="Share website"
@@ -50,8 +50,8 @@ export default function Navbar({ onOpenShare }: { onOpenShare: () => void }) {
             <span>Share ↗</span>
           </button>
 
-          <a className="btn-coin btn-coin--silver sm" data-magnetic href={TG.app} target="_blank" rel="noreferrer">
-            <span>Launch</span>
+          <a className="btn-primary sm" data-magnetic href={TG.app} target="_blank" rel="noreferrer">
+            <span>Launch App</span>
           </a>
 
           <button
@@ -88,13 +88,13 @@ export default function Navbar({ onOpenShare }: { onOpenShare: () => void }) {
               <div className="drawer-links">
                 <a href="#top" onClick={closeMenu}>00 — Home</a>
                 <a href="#about" onClick={closeMenu}>01 — Ecosystem</a>
-                <a href="#games" onClick={closeMenu}>02 — 500+ Games</a>
-                <a href="#platforms" onClick={closeMenu}>03 — Official Platforms</a>
+                <a href="#games" onClick={closeMenu}>02 — Games Catalog</a>
+                <a href="#platforms" onClick={closeMenu}>03 — Platforms</a>
               </div>
               <div className="drawer-actions">
                 <button
                   type="button"
-                  className="btn-coin sm"
+                  className="btn-secondary sm"
                   onClick={() => {
                     closeMenu()
                     onOpenShare()
@@ -102,7 +102,7 @@ export default function Navbar({ onOpenShare }: { onOpenShare: () => void }) {
                 >
                   <span>Share Website ↗</span>
                 </button>
-                <a className="btn-coin btn-coin--silver sm" href={TG.app} target="_blank" rel="noreferrer" onClick={closeMenu}>
+                <a className="btn-primary sm" href={TG.app} target="_blank" rel="noreferrer" onClick={closeMenu}>
                   <span>Open Telegram App</span>
                 </a>
               </div>
