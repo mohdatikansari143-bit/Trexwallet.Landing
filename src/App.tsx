@@ -7,7 +7,6 @@ import About from './components/About'
 import Games from './components/Games'
 import FinalCTA, { PlatformsSection, ShareModal } from './components/FinalCTA'
 import Footer from './components/Footer'
-import WaterEffect from './components/WaterEffect'
 import { initScrollAnimations } from './animations/ScrollAnimations'
 import { initHeadings } from './animations/TextAnimations'
 import { initCursor } from './animations/CursorAnimations'
@@ -20,7 +19,7 @@ export default function App() {
   const heroProgress = useRef(0)
 
   useEffect(() => {
-    const t = window.setTimeout(() => setReady(true), 2800)
+    const t = window.setTimeout(() => setReady(true), 1400)
     if (!main.current || !cursor.current) return () => window.clearTimeout(t)
 
     const b = initScrollAnimations(main.current, heroProgress)
@@ -41,14 +40,18 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <AnimatePresence>
         {!ready && (
-          <motion.div className="loader" key="loader" exit={{ opacity: 0 }} transition={{ duration: 0.55 }}>
+          <motion.div
+            className="loader"
+            key="loader"
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.45 }}
+          >
             <span>TREX</span>
             <i />
           </motion.div>
         )}
       </AnimatePresence>
 
-      <WaterEffect />
       <div className="cursor" ref={cursor} aria-hidden="true" />
       <Navbar onOpenShare={() => setShareOpen(true)} />
 
